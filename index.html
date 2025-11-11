@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>College Attendance Monitor</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <h1>College Attendance Monitor</h1>
+        <div class="tagline">Department of Computer Science — Attendance & Reports</div>
+      </div>
+      <nav>
+        <button id="nav-dashboard" class="nav-btn active">Dashboard</button>
+        <button id="nav-manage" class="nav-btn">Manage Users</button>
+        <button id="nav-attendance" class="nav-btn">Attendance</button>
+        <button id="nav-reports" class="nav-btn">Reports</button>
+      </nav>
+      <div class="user-area">
+        <span id="current-user">Admin</span>
+        <button id="btn-logout" class="secondary">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <div class="crest" aria-hidden="true">BMSCE</div>
+        <div>
+          <h2>BMS College Of Engineering</h2>
+          <p class="lead">Attendance Monitoring Portal — reliable, simple, and fast.</p>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <button id="quick-attend" class="primary">Mark Today's Attendance</button>
+        <button id="quick-report" class="secondary">Generate Quick Report</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="dashboard" class="panel">
+      <h2>Admin Dashboard</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total-users">0</div>
+          <div class="stat-label">Total Users</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-today-present">0</div>
+          <div class="stat-label">Present Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-today-absent">0</div>
+          <div class="stat-label">Absent Today</div>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Quick Actions</h3>
+        <div class="actions">
+          <button id="btn-mark-all-present">Mark All Present (Today)</button>
+          <button id="btn-export-summary">Export Summary CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="manage" class="panel hidden">
+      <h2>Manage Users</h2>
+      <form id="form-add-user" class="form-inline">
+        <input id="input-name" placeholder="Name" required />
+        <input id="input-roll" placeholder="Roll/ID" required />
+        <select id="input-role">
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button type="submit">Add User</button>
+      </form>
+
+      <div class="table-wrap">
+        <table id="users-table">
+          <thead><tr><th>Roll</th><th>Name</th><th>Role</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="attendance" class="panel hidden">
+      <h2>Attendance</h2>
+      <div class="panel-block">
+        <label for="att-date">Date</label>
+        <input id="att-date" type="date" />
+        <button id="btn-load-attendance">Load</button>
+        <button id="btn-save-attendance">Save</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="attendance-table">
+          <thead><tr><th>Roll</th><th>Name</th><th>Present</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reports" class="panel hidden">
+      <h2>Reports</h2>
+      <div class="panel-block">
+        <label for="report-start">From</label>
+        <input id="report-start" type="date" />
+        <label for="report-end">To</label>
+        <input id="report-end" type="date" />
+        <select id="report-user">
+          <option value="all">All Users</option>
+        </select>
+        <button id="btn-generate-report">Generate</button>
+        <button id="btn-export-report">Export CSV</button>
+      </div>
+
+      <div id="report-results" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top container">
+      <div class="footer-col about">
+        <h4>About College</h4>
+        <p>BMS College Of Engineering is committed to excellence in education, research, and innovation. This portal provides attendance monitoring tools for faculty and administration.</p>
+      </div>
+      <div class="footer-col links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Departments</a></li>
+          <li><a href="#">Academics</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col contact">
+        <h4>Contact</h4>
+        <p>Address: 123 College Rd, City</p>
+        <p>Email: admin@college.edu</p>
+        <p>Phone: +1 555 123 4567</p>
+      </div>
+      <div class="footer-col connect">
+        <h4>Connect</h4>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="Twitter">Twitter</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <div>© <span id="year"></span> Prestige Institute of Technology. All rights reserved.</div>
+      <div class="small-muted">Built with HTML • CSS • JavaScript • Local demo</div>
+    </div>
+  </footer>
+
+  <!-- Edit User Modal -->
+  <div id="modal-edit" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="Close">×</button>
+      <h3 id="modal-title">Edit User</h3>
+      <form id="form-edit-user">
+        <input id="edit-name" placeholder="Name" required />
+        <input id="edit-roll" placeholder="Roll/ID" required />
+        <select id="edit-role">
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+        <div class="modal-actions">
+          <button type="submit" class="primary">Save</button>
+          <button type="button" class="secondary modal-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
